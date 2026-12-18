@@ -1,0 +1,17 @@
+[package]
+name = "hybridkit-gui"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+homepage.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "hybridkit-gui"
+path = "main.rs"
+
+[dependencies]
+eframe = { version = "0.29", default-features = true }
+hybridkit-core = { path = "../hybridkit-core" }
+rfd = { version = "0.18", default-features = false }

@@ -1,0 +1,32 @@
+{
+  "_comment": "The words a preset may use in its keep list. Each tag says what it protects, so the wizard can untick the matching checklist items. See docs/SPECS.md 5.8.",
+  "schemaVersion": 1,
+  "tags": [
+    { "id": "defender", "name": "Defender", "protects": [], "settings": "Defender service stays started; Tamper Protection stays on. The platform files are never removed (T5)." },
+    { "id": "update", "name": "Windows Update", "protects": [], "settings": "Windows Update and its service stay available. Extreme stops it at boot; it is never deleted." },
+    { "id": "firewall", "name": "Firewall", "protects": [], "settings": "All three firewall profiles stay on. No preset turns the firewall off." },
+    { "id": "printing", "name": "Printing", "protects": [], "settings": "The Spooler service stays on and the printing features stay." },
+    { "id": "audio", "name": "Audio", "protects": [], "settings": "The audio service stays on and the audio driver packages stay." },
+    { "id": "installer", "name": "Windows Installer", "protects": [], "settings": "The Windows Installer service stays at manual start. It is never disabled." },
+    { "id": "vcrt", "name": "VC++ runtime", "protects": [], "settings": "The Visual C++ runtime packages stay; many games and apps need them." },
+    { "id": "directx", "name": "DirectX", "protects": [], "settings": "DirectX and the DX runtime payload stay." },
+    { "id": "netfx", "name": ".NET Framework", "protects": ["feat.netfx35"], "settings": ".NET Framework 3.5 and 4.x stay. The 3.5 feature is already a blocked T5 item." },
+    { "id": "store", "name": "Microsoft Store", "protects": ["appx.store"], "settings": "The Store app and app installs from it stay." },
+    { "id": "fonts", "name": "Fonts", "protects": ["payload.fonts"], "settings": "The non-Latin font packs stay." },
+    { "id": "wsl", "name": "WSL", "protects": ["feat.wsl"], "settings": "The Windows Subsystem for Linux feature stays." },
+    { "id": "hyperv", "name": "Hyper-V", "protects": ["feat.hyperv"], "settings": "Hyper-V and the VM platform stay." },
+    { "id": "sandbox", "name": "Windows Sandbox", "protects": ["feat.sandbox"], "settings": "The Windows Sandbox feature stays." },
+    { "id": "terminal", "name": "Windows Terminal", "protects": ["appx.terminal"], "settings": "The Windows Terminal app stays." },
+    { "id": "xbox", "name": "Xbox and gaming", "protects": ["appx.xbox", "appx.gamingapp"], "settings": "The Xbox apps, Game Bar and Game Pass app stay." },
+    { "id": "onedrive", "name": "OneDrive", "protects": [], "settings": "The OneDrive client stays. It is not a checklist item." },
+    { "id": "camera", "name": "Camera", "protects": ["appx.camera"], "settings": "The Camera app and webcam capture support stay (recommended for laptops)." },
+    { "id": "photos", "name": "Photos", "protects": ["appx.photos"], "settings": "Microsoft Photos stays as the built-in image viewer." },
+    { "id": "snipping", "name": "Snipping Tool", "protects": ["appx.snipping"], "settings": "Snipping Tool (Win+Shift+S) stays." },
+    { "id": "notepad", "name": "Notepad", "protects": ["cap.notepad"], "settings": "Windows Notepad capability stays as default .txt handler." },
+    { "id": "paint", "name": "Paint", "protects": ["cap.paint"], "settings": "Windows Paint capability stays." },
+    { "id": "edge", "name": "Microsoft Edge", "protects": ["payload.edge"], "settings": "Microsoft Edge stays (PDF fallback and WebView2 login compatibility)." },
+    { "id": "winre", "name": "Windows Recovery", "protects": ["winre.disable"], "settings": "Windows Recovery Environment (Winre.wim) stays enabled." },
+    { "id": "hibernation", "name": "Hibernation & Fast Startup", "protects": ["setting.hibernation"], "settings": "Hibernation and power states stay enabled (recommended for laptops)." },
+    { "id": "drivers", "name": "Hardware Drivers", "protects": ["driver.prune"], "settings": "Unused driver packages remain in the DriverStore for plug-and-play hardware." }
+  ]
+}

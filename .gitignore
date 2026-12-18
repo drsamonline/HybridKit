@@ -1,0 +1,10 @@
+# Build output and staged binaries
+/target/
+/bin/
+
+# Downloaded installers and tools
+/downloads/
+/tools/
+
+# Freebuff Desktop project folder
+/.freebuff/

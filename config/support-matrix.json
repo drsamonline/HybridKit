@@ -1,0 +1,185 @@
+{
+  "_comment": "Which Windows versions this kit can change, and which steps work on each. The Rust tool reads this file. build_min and build_max are the OS build numbers. tier A = full support, B = tune and debloat only, C = tuning only.",
+  "_tiers": {
+    "A": "Full: offline tweaks, appx removal, feature removal, component cleanup, first-boot scripts, optional Rust layer.",
+    "B": "Partial: offline tweaks, appx removal and feature removal. No shell replacement and no full Rust layer.",
+    "C": "Limited: registry and policy tuning only. No appx, no component cleanup, no Rust layer."
+  },
+  "_eolSource": "Microsoft lifecycle pages, checked 2026-12-12.",
+  "_scopeNote": "This kit edits Windows 10 and 11 only. Windows 7, 8 and 8.1 are removed from the editing targets. Windows 7 PE stays as an optional boot extra in config/boot-media.json.",
+  "versions": [
+    {
+      "id": "win10_1507_1709",
+      "name": "Windows 10 1507 to 1709",
+      "build_min": 10240,
+      "build_max": 16299,
+      "tier": "B",
+      "eol": "2019-04-09",
+      "arch": ["x86", "x64"],
+      "capabilities": {
+        "offlineTweaks": true,
+        "appxRemoval": true,
+        "optionalFeatureRemoval": true,
+        "componentCleanup": true,
+        "driverInject": true,
+        "unattend": true,
+        "firstBootScripts": true,
+        "rustLayer": false,
+        "shellReplace": false,
+        "puppySidecar": true
+      },
+      "notes": [
+        "Out of support. Many Rust tools need Windows 10 1809 or later.",
+        "WinRust and the modern shell tools do not support these builds."
+      ]
+    },
+    {
+      "id": "win10_1803_1809",
+      "name": "Windows 10 1803 to 1809",
+      "build_min": 17134,
+      "build_max": 17763,
+      "tier": "B",
+      "eol": "2020-11-10",
+      "arch": ["x86", "x64"],
+      "capabilities": {
+        "offlineTweaks": true,
+        "appxRemoval": true,
+        "optionalFeatureRemoval": true,
+        "componentCleanup": true,
+        "driverInject": true,
+        "unattend": true,
+        "firstBootScripts": true,
+        "rustLayer": true,
+        "shellReplace": false,
+        "puppySidecar": true
+      },
+      "notes": ["Rust command-line tools work. Shell replacement tools target 2004 and later."]
+    },
+    {
+      "id": "win10_1903_22H2",
+      "name": "Windows 10 1903 to 22H2",
+      "build_min": 18362,
+      "build_max": 19045,
+      "tier": "A",
+      "eol": "2025-10-14",
+      "arch": ["x86", "x64", "arm64"],
+      "capabilities": {
+        "offlineTweaks": true,
+        "appxRemoval": true,
+        "optionalFeatureRemoval": true,
+        "componentCleanup": true,
+        "driverInject": true,
+        "unattend": true,
+        "firstBootScripts": true,
+        "rustLayer": true,
+        "shellReplace": true,
+        "puppySidecar": true
+      },
+      "notes": [
+        "The main target of this kit. 22H2 reached end of support on 2025-10-14; consumer ESU runs to 2027-10-12.",
+        "Shell replacement needs x64 and build 19041 or later."
+      ]
+    },
+    {
+      "id": "win10_iot_ltsc2021",
+      "name": "Windows 10 IoT Enterprise LTSC 2021",
+      "build_min": 19044,
+      "build_max": 19044,
+      "tier": "A",
+      "eol": "2032-01-13",
+      "arch": ["x64"],
+      "editionMatch": "IoT Enterprise LTSC",
+      "capabilities": {
+        "offlineTweaks": true,
+        "appxRemoval": true,
+        "optionalFeatureRemoval": true,
+        "componentCleanup": true,
+        "driverInject": true,
+        "unattend": true,
+        "firstBootScripts": true,
+        "rustLayer": true,
+        "shellReplace": true,
+        "puppySidecar": true
+      },
+      "notes": [
+        "Recommended base: no Store, no Cortana, supported to 2032-01-13.",
+        "Same build as 21H2, so it takes the same tweaks and the same Rust layer."
+      ]
+    },
+    {
+      "id": "win11_21H2_23H2",
+      "name": "Windows 11 21H2 to 23H2",
+      "build_min": 22000,
+      "build_max": 22631,
+      "tier": "A",
+      "eol": "2026-11-10",
+      "arch": ["x64", "arm64"],
+      "capabilities": {
+        "offlineTweaks": true,
+        "appxRemoval": true,
+        "optionalFeatureRemoval": true,
+        "componentCleanup": true,
+        "driverInject": true,
+        "unattend": true,
+        "firstBootScripts": true,
+        "rustLayer": true,
+        "shellReplace": true,
+        "puppySidecar": true
+      },
+      "notes": [
+        "Adds Remove-Capability for optional components such as Paint, Notepad and WMIC.",
+        "End date shown is Enterprise and Education. Home and Pro ended earlier.",
+        "Tiny11 Builder is a working reference for this family.",
+        "Hardware checks: TPM 2.0 and Secure Boot, or a bypass that you accept the risk of."
+      ]
+    },
+    {
+      "id": "win11_24H2_26H2",
+      "name": "Windows 11 24H2 to 26H2",
+      "build_min": 26100,
+      "build_max": 26300,
+      "tier": "A",
+      "eol": "2028-10-10",
+      "arch": ["x64", "arm64"],
+      "capabilities": {
+        "offlineTweaks": true,
+        "appxRemoval": true,
+        "optionalFeatureRemoval": true,
+        "componentCleanup": true,
+        "driverInject": true,
+        "unattend": true,
+        "firstBootScripts": true,
+        "rustLayer": true,
+        "shellReplace": true,
+        "puppySidecar": true
+      },
+      "notes": [
+        "Current family. 24H2 Home and Pro ended on 2026-10-13; Enterprise runs to 2027-10-12.",
+        "Check each tweak: Microsoft moved some settings into the Settings app and out of the registry."
+      ]
+    },
+    {
+      "id": "win11_iot_ltsc2024",
+      "name": "Windows 11 IoT Enterprise LTSC 2024",
+      "build_min": 26100,
+      "build_max": 26100,
+      "tier": "A",
+      "eol": "2034-10-10",
+      "arch": ["x64", "arm64"],
+      "editionMatch": "IoT Enterprise LTSC",
+      "capabilities": {
+        "offlineTweaks": true,
+        "appxRemoval": true,
+        "optionalFeatureRemoval": true,
+        "componentCleanup": true,
+        "driverInject": true,
+        "unattend": true,
+        "firstBootScripts": true,
+        "rustLayer": true,
+        "shellReplace": true,
+        "puppySidecar": true
+      },
+      "notes": ["The long-life Windows 11 base. No Store, no consumer apps, 10 years of updates."]
+    }
+  ]
+}

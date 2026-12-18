@@ -1,0 +1,50 @@
+{
+  "_comment": "Removal lists. Items that are absent are skipped, so the same list works on LTSC and on 22H2.",
+  "provisionedApps": [
+    "Microsoft.BingWeather",
+    "Microsoft.GetHelp",
+    "Microsoft.Getstarted",
+    "Microsoft.MicrosoftOfficeHub",
+    "Microsoft.MicrosoftSolitaireCollection",
+    "Microsoft.MicrosoftStickyNotes",
+    "Microsoft.OneDriveSync",
+    "Microsoft.People",
+    "Microsoft.SkypeApp",
+    "Microsoft.WindowsAlarms",
+    "Microsoft.WindowsCommunicationsApps",
+    "Microsoft.WindowsFeedbackHub",
+    "Microsoft.WindowsMaps",
+    "Microsoft.XboxApp",
+    "Microsoft.XboxGamingOverlay",
+    "Microsoft.XboxIdentityProvider",
+    "Microsoft.XboxSpeechToTextOverlay",
+    "Microsoft.YourPhone",
+    "Microsoft.ZuneMusic",
+    "Microsoft.ZuneVideo"
+  ],
+  "optionalFeatures": [
+    "WorkFolders-Client",
+    "SMB1Protocol",
+    "Windows-Defender-ApplicationGuard"
+  ],
+  "scheduledTasks": [
+    "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater",
+    "\\Microsoft\\Windows\\Application Experience\\StartupAppTask",
+    "\\Microsoft\\Windows\\Autochk\\Proxy",
+    "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator",
+    "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient",
+    "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload",
+    "\\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting"
+  ],
+  "services": [
+    "DiagTrack",
+    "dmwappushservice",
+    "RetailDemo",
+    "MapsBroker",
+    "WSearch",
+    "SysMain"
+  ],
+  "keepApps": [
+    "_comment_do_not_remove"
+  ]
+}

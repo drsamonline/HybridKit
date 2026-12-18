@@ -1,0 +1,22 @@
+[workspace]
+members = [
+    "src/hybridkit-core",
+    "src/hybridkit-dism",
+    "src/hybridkit-cli",
+    "src/hybridkit-gui",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0-skeleton"
+edition = "2021"
+license = "MIT"
+authors = ["Dr. Sohil Momin"]
+homepage = "https://drsamonline.github.com"
+repository = "https://github.com/drsamonline/hybridkit"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

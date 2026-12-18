@@ -1,0 +1,40 @@
+{
+  "_comment": "Profile 'extreme'. Stops Defender and Windows Update at boot. Does NOT delete their files. Firewall is never touched. Applied offline, before first boot, because Tamper Protection can revert live changes.",
+  "software": [
+    { "key": "Policies\\Microsoft\\Windows Defender", "name": "DisableAntiSpyware", "type": "REG_DWORD", "value": 1 },
+    { "key": "Policies\\Microsoft\\Windows Defender", "name": "DisableAntiVirus", "type": "REG_DWORD", "value": 1 },
+    { "key": "Policies\\Microsoft\\Windows Defender\\Real-Time Protection", "name": "DisableRealtimeMonitoring", "type": "REG_DWORD", "value": 1 },
+    { "key": "Policies\\Microsoft\\Windows Defender\\Real-Time Protection", "name": "DisableBehaviorMonitoring", "type": "REG_DWORD", "value": 1 },
+    { "key": "Policies\\Microsoft\\Windows Defender\\Real-Time Protection", "name": "DisableOnAccessProtection", "type": "REG_DWORD", "value": 1 },
+    { "key": "Policies\\Microsoft\\Windows Defender\\Real-Time Protection", "name": "DisableScanOnRealtimeEnable", "type": "REG_DWORD", "value": 1 },
+    { "key": "Policies\\Microsoft\\Windows Defender\\Spynet", "name": "SpynetReporting", "type": "REG_DWORD", "value": 0 },
+    { "key": "Policies\\Microsoft\\Windows Defender\\Spynet", "name": "SubmitSamplesConsent", "type": "REG_DWORD", "value": 2 },
+    { "key": "Policies\\Microsoft\\Windows\\WindowsUpdate\\AU", "name": "NoAutoUpdate", "type": "REG_DWORD", "value": 1 },
+    { "key": "Policies\\Microsoft\\Windows\\WindowsUpdate\\AU", "name": "AUOptions", "type": "REG_DWORD", "value": 1 },
+    { "key": "Policies\\Microsoft\\Windows\\WindowsUpdate", "name": "SetDisableUXWUAccess", "type": "REG_DWORD", "value": 1 },
+    { "key": "Policies\\Microsoft\\Windows\\Windows Search", "name": "DisableWebSearch", "type": "REG_DWORD", "value": 1 },
+    { "key": "Policies\\Microsoft\\Windows\\Windows Search", "name": "ConnectedSearchUseWeb", "type": "REG_DWORD", "value": 0 }
+  ],
+  "system": [
+    { "key": "ControlSet001\\Services\\WinDefend", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\WdNisSvc", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\Sense", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\SecurityHealthService", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\wuauserv", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\UsoSvc", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\WaaSMedicSvc", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\dosvc", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\WerSvc", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\WpnService", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\TabletInputService", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\XblAuthManager", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\XblGameSave", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\XboxNetApiSvc", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\WMPNetworkSvc", "name": "Start", "type": "REG_DWORD", "value": 4 },
+    { "key": "ControlSet001\\Services\\RetailDemo", "name": "Start", "type": "REG_DWORD", "value": 4 }
+  ],
+  "defaultuser": [
+    { "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Search", "name": "SearchboxTaskbarMode", "type": "REG_DWORD", "value": 0 },
+    { "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects", "name": "VisualFXSetting", "type": "REG_DWORD", "value": 2 }
+  ]
+}

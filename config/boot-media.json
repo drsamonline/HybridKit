@@ -1,0 +1,43 @@
+{
+  "_comment": "Optional boot extras the wizard can add to a disk. The Rust tool reads this file. The sha1 and byte values come from the archive.org item metadata and are checked after each download. This catalog only holds optional boot entries, not Windows versions the kit edits.",
+  "schemaVersion": 1,
+  "extras": [
+    {
+      "id": "puppy",
+      "name": "Puppy Linux (frugal install)",
+      "kind": "linux-frugal",
+      "sizeMB": 400,
+      "source": "local",
+      "url": "https://puppylinux-woof-ce.github.io/",
+      "note": "You supply the Puppy ISO. The kit copies vmlinuz, initrd and the .sfs files and writes the GRUB entry. Puppy runs in RAM."
+    },
+    {
+      "id": "win10pe",
+      "name": "Windows 10 PE x64 (about 300 MB)",
+      "kind": "pe-iso",
+      "sizeMB": 300,
+      "source": "archive.org",
+      "item": "wpe-64",
+      "file": "WPE64.iso",
+      "bytes": 314468352,
+      "sha1": "9470740339a4a7ecaa0702f699b38f2d2c289002",
+      "url": "https://archive.org/details/wpe-64",
+      "download": "https://archive.org/download/wpe-64/WPE64.iso",
+      "note": "Microsoft WinPE, x64. A rescue and install helper, not a full Windows. Boots by wimboot from sources\\boot.wim."
+    },
+    {
+      "id": "win7pe",
+      "name": "Windows 7 PE Super Lite x86 (about 50 MB), kept as a boot extra only.",
+      "kind": "pe-iso",
+      "sizeMB": 51,
+      "source": "archive.org",
+      "item": "win-7-pe-super-lite-50-mb-usb-edition",
+      "file": "Win7 PE Super Lite (50MB) USB Edition.iso",
+      "bytes": 52510720,
+      "sha1": "61a2d77130fba35fedb7202c2ac16b537382f048",
+      "url": "https://archive.org/details/win-7-pe-super-lite-50-mb-usb-edition",
+      "download": "https://archive.org/download/win-7-pe-super-lite-50-mb-usb-edition/Win7%20PE%20Super%20Lite%20%2850MB%29%20USB%20Edition.iso",
+      "note": "Tiny x86 rescue PE with no network. One archive.org review reports a boot error on some hardware, so test it in a VM first."
+    }
+  ]
+}

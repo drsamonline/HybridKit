@@ -1,0 +1,2 @@
+# Uses global MSVC (C:\BuildTools\VC) and Windows SDK 10 (C:\Program Files (x86)\Windows Kits\10)
+# configured at Machine level and in ~/.cargo/config.toml.

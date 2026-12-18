@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  rust-workspace:
+    name: Rust Workspace Build & Tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+      - name: Format check
+        run: cargo fmt --all -- --check
+        continue-on-error: true
+      - name: Test
+        run: cargo test --workspace
+      # Advisory while the workspace settles: tighten to `-D warnings` once a
+      # full green run is on record.
+      - name: Clippy (advisory)
+        run: cargo clippy --workspace --all-targets -- -W clippy::all
+        continue-on-error: true
+      - name: Release build
+        run: cargo build --workspace --release

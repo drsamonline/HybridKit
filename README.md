@@ -1,5 +1,11 @@
 # HybridKit — Windows 10/11 Image Debloat, Tweak & Rust Suite Builder
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="HybridKit: Offline-first, open source - no account, no telemetry." width="100%">
+</p>
+<!-- visual:end -->
+
 **Author:** Dr. Sohil Momin ([drsamonline.github.com](https://drsamonline.github.com))  
 **License:** [MIT](LICENSE) (`SPDX-License-Identifier: MIT`)
 
